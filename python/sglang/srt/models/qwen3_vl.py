@@ -1116,7 +1116,8 @@ class Qwen3VLForConditionalGeneration(nn.Module):
                 if "visual" in name:
                     # adapt to VisionAttention
                     name = name.replace(r"attn.qkv.", r"attn.qkv_proj.")
-
+                    # https://github.com/sgl-project/sglang/pull/19333
+                    name = name.replace(r"model.visual.", r"visual.")
                 try:
                     # Skip loading extra bias for GPTQ models.
                     if name.endswith(".bias") and name not in params_dict:
